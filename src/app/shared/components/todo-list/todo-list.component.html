@@ -1,0 +1,14 @@
+<ng-container *ngIf="todosArr.length > 0">
+    <ul class="list-group my-4">
+        <li class="list-group-item d-flex justify-content-between align-items-center"
+         *ngFor="let todo of todosArr; trackBy : trackById;">
+            <strong>
+                {{todo.todoItem}}
+            </strong>
+            <div>
+                <button (click)="onEditTodo(todo)" class="mr-3" mat-raised-button color="primary">Edit</button>
+                <button (click)="onRemove(todo)" mat-raised-button color="accent">Delete</button>
+            </div>
+        </li>
+    </ul>
+</ng-container>
