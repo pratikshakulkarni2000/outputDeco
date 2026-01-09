@@ -1,0 +1,61 @@
+
+<form #stdForm="ngForm" (ngSubmit)="onStdAdd()">
+    <div class="form-group">
+        <label for="fname">Fname<sup>*</sup></label>
+        <input ngModel #fname="ngModel" required minlength="5" name="fname" type="text" class="form-control">
+        <strong class="text-danger" *ngIf="fname.touched &&  fname.hasError('required')">
+            Fname is an required field !!!
+        </strong>
+        <strong
+              class="text-danger"
+              *ngIf="fname.dirty && fname.hasError('minlength')"
+            >
+              MinLength of fname should be
+              {{fname.errors?.['minlength'].requiredLength}} and length is
+              {{fname.errors?.['minlength'].actualLength}}
+            </strong>
+    </div>
+    <div class="form-group">
+        <label for="lname">Lname<sup>*</sup></label>
+        <input ngModel #lname="ngModel" name="lname" required minlength="4" type="text" class="form-control">
+
+        <strong class="text-danger" *ngIf="lname.touched &&  lname.hasError('required')">
+            Lname is an required field !!!
+        </strong>
+        <strong
+              class="text-danger"
+              *ngIf="lname.dirty && lname.hasError('minlength')"
+            >
+              MinLength of lname should be
+              {{lname.errors?.['minlength'].requiredLength}} and length is
+              {{lname.errors?.['minlength'].actualLength}}
+            </strong>
+    </div>
+    <div class="form-group">
+        <label for="email">Email<sup>*</sup></label>
+        <input 
+        pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}"
+        ngModel #email="ngModel" required name="email" type="text" class="form-control">
+        <strong class="text-danger" *ngIf="email.touched && email.hasError('required')" >
+              Email is required field !!!
+        </strong>
+        <strong class="text-danger"
+            *ngIf="email.dirty && email.hasError('pattern')">
+            Please enter valid email-id !
+        </strong>
+    </div>
+    <div class="form-group">
+        <label for="contact">Contact<sup>*</sup></label>
+        <input ngModel #contact="ngModel"  pattern="^[0-9]{10}$" required name="contact" type="text" class="form-control">
+
+        <strong class="text-danger" *ngIf="contact.touched && contact.hasError('required')">
+            Contact is an required field !!!
+        </strong>
+
+        <strong class="text-danger" *ngIf="contact.touched && contact.hasError('pattern')">
+            Contact must be exactly 10 digit numbers !!!
+        </strong>
+    </div>
+    <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100">Add Student</button>
+    <button (click)="onUpdate()" *ngIf="isInEditMode" mat-raised-button color="primary" class="w-100">Update Student</button>
+</form>

@@ -13,6 +13,9 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatDialogModule} from '@angular/material/dialog';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
 import { GetConfirmComponent } from './shared/components/get-confirm/get-confirm.component';
+import { StudentDashboardComponent } from './shared/components/student-dashboard/student-dashboard.component';
+import { StudentListComponent } from './shared/components/student-list/student-list.component';
+import { StudentFormComponent } from './shared/components/student-form/student-form.component';
 
 
 @NgModule({
@@ -23,6 +26,9 @@ import { GetConfirmComponent } from './shared/components/get-confirm/get-confirm
     TodoFormComponent,
     TodoDashboardComponent,
     GetConfirmComponent,
+    StudentDashboardComponent,
+    StudentListComponent,
+    StudentFormComponent,
   ],
   imports: [
     BrowserModule,

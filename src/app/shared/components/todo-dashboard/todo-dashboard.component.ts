@@ -10,13 +10,29 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 })
 export class TodoDashboardComponent implements OnInit {
 
+  todoData : Array<Itodo> = [];
+  
   editTodo !: Itodo
+
+  
+  ngOnInit(): void {
+    let std = localStorage.getItem("todos")
+    if(std){
+      this.todoData = JSON.parse(std)
+    }else{
+      this.todoData = [...todoArr]
+      this.saveData()
+    }
+  }
+
+  private saveData(){
+    localStorage.setItem("todos",JSON.stringify(this.todoData))
+  }
 
   getNewTodo(todos : Itodo){
     this.todoData.unshift(todos)
+    this.saveData()
   }
-
- 
 
   getEditTodo(todo : Itodo){
     this.editTodo = todo
@@ -24,7 +40,8 @@ export class TodoDashboardComponent implements OnInit {
 
   getUpdatedTodo(todo:Itodo){
     let getIndex = this.todoData.findIndex(t => t.todoId === todo.todoId)
-    this.todoData[getIndex]=todo
+    this.todoData[getIndex]=todo;
+    this.saveData()
 
     this._snackbar.open(`The todoItem updated successfully!!!`,
       'Close',{
@@ -35,13 +52,15 @@ export class TodoDashboardComponent implements OnInit {
     )
   }
 
-  todoData : Array<Itodo> = todoArr
+  // todoData : Array<Itodo> = todoArr
+
+  
+
+
 
   constructor(
     private _snackbar : MatSnackBar
   ) { }
 
-  ngOnInit(): void {
-  }
 
 }

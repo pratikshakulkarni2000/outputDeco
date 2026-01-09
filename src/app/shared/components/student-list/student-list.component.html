@@ -1,0 +1,29 @@
+<div class="table-responsive">
+    <table class="table table-responsive">
+        <thead>
+            <tr>
+                <th>Sr No.</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Edit</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let std of stdInfo; let i=index;">
+                <td>{{i + 1}}</td>
+                <td>{{std.fname}} {{std.lname}}</td>
+                <td>{{std.email}}</td>
+                <td>{{std.contact}}</td>
+                <td>
+                    <button (click)="onEdit(std)" mat-raised-button color="primary">Edit</button>
+                </td>
+                <td>                    
+                    <button (click)="onRemove(std)" mat-raised-button color="warn">Remove</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
